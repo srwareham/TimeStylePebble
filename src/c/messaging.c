@@ -104,6 +104,7 @@ void inbox_received_callback(DictionaryIterator *iterator, void *context) {
   Tuple *autobattery_tuple = dict_find(iterator, MESSAGE_KEY_SettingDisableAutobattery);
 
   Tuple *activateDisconnectIcon_tuple = dict_find(iterator, MESSAGE_KEY_SettingDisconnectIcon);
+  Tuple *bigDateNumber_tuple = dict_find(iterator, MESSAGE_KEY_SettingBigDateNumber);
 
 
   if(timeColor_tuple != NULL) {
@@ -197,6 +198,10 @@ void inbox_received_callback(DictionaryIterator *iterator, void *context) {
 
   if(activateDisconnectIcon_tuple != NULL) {
     settings.activateDisconnectIcon = (bool)activateDisconnectIcon_tuple->value->int8;
+  }
+
+  if(bigDateNumber_tuple != NULL) {
+    settings.bigDateNumber = (bool)bigDateNumber_tuple->value->int8;
   }
 
   // save the new settings to persistent storage

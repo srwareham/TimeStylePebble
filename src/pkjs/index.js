@@ -235,6 +235,14 @@ Pebble.addEventListener('webviewclosed', function (e) {
       }
     }
 
+    if (configData.big_date_number_setting) {
+      if (configData.big_date_number_setting == 'yes') {
+        dict.SettingBigDateNumber = 1;
+      } else {
+        dict.SettingBigDateNumber = 0;
+      }
+    }
+
     // heath settings
     if (configData.health_use_restful_sleep) {
       if (configData.health_use_restful_sleep == 'yes') {

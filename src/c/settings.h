@@ -59,6 +59,9 @@ typedef struct {
   bool healthUseDistance;
   bool healthUseRestfulSleep;
   char decimalSeparator;
+
+  // date widget settings
+  bool bigDateNumber;
 } Settings;
 
 // Dynamic settings (calculated at runtime based on currently-selected widgets)

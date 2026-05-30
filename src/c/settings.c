@@ -41,6 +41,7 @@ void Settings_loadFromStorage() {
   settings.widgets[1] = EMPTY;
   settings.widgets[2] = DATE;
 
+  settings.bigDateNumber = false;
   settings.activateDisconnectIcon = true;
   strncpy(settings.altclockName, "ALT", sizeof(settings.altclockName));
   settings.altclockOffset = 0;

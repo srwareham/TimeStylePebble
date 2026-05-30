@@ -405,6 +405,25 @@ void SidebarWidgets_updateFonts() {
     layout.secondsY = -10;
   }
 #endif
+
+  // when big date number is enabled and we're not already in large-fonts mode
+  // (large-fonts mode already uses lgSidebarFont for the number), expand the
+  // date layout to accommodate the larger day number
+  if (settings.bigDateNumber && !settings.useLargeFonts) {
+#if defined(PBL_PLATFORM_EMERY) || defined(PBL_PLATFORM_GABBRO)
+    layout.dateDayNumY = 27;
+    layout.dateMonthY = 57;
+    layout.dateHeight = 71;
+    layout.dateHeightCompact = 51;
+    layout.dateBgRectHeight = 30;
+#else
+    layout.dateDayNumY = 24;
+    layout.dateMonthY = 53;
+    layout.dateHeight = 64;
+    layout.dateHeightCompact = 47;
+    layout.dateBgRectHeight = 26;
+#endif
+  }
 }
 
 // c can't do true modulus on negative numbers, apparently
@@ -658,9 +677,11 @@ void DateWidget_draw(GContext *ctx, int yPosition) {
 
   int yOffset = layout.dateDayNumY;
 
-  graphics_draw_text(ctx, currentDayNum, currentSidebarFont,
+  GFont dayNumFont = settings.bigDateNumber ? lgSidebarFont : currentSidebarFont;
+  int dayNumHeight = settings.bigDateNumber ? 26 : 20;
+  graphics_draw_text(ctx, currentDayNum, dayNumFont,
                      GRect(layout.textRectX + SidebarWidgets_xOffset,
-                           yPosition + yOffset, layout.textRectWidth, 20),
+                           yPosition + yOffset, layout.textRectWidth, dayNumHeight),
                      GTextOverflowModeFill, GTextAlignmentCenter, NULL);
 
   // switch back to normal color for the rest
